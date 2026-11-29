@@ -116,6 +116,16 @@ public class RWLag extends JavaPlugin implements TabExecutor {
         discord = new Discord(this);
         gui = new Gui(this);
         getServer().getPluginManager().registerEvents(gui, this);
+        AutoPickup pickup = new AutoPickup(this);
+        getServer().getPluginManager().registerEvents(pickup, this);
+        getCommand("autopickup").setExecutor(pickup);
+        PluginCommand c = getCommand("rwlag");
+        c.setExecutor(this);
+        c.setTabCompleter(this);
+        getServer().getPluginManager().registerEvents(pickup, this);
+        getCommand("autopickup").setExecutor(pickup);
+        PluginCommand c = getCommand("rwlag");
+        getServer().getPluginManager().registerEvents(gui, this);
         PluginCommand c = getCommand("rwlag");
         c.setExecutor(this);
         c.setTabCompleter(this);
