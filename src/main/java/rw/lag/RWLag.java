@@ -121,15 +121,7 @@ public class RWLag extends JavaPlugin implements TabExecutor {
         getCommand("autopickup").setExecutor(pickup);
         PluginCommand c = getCommand("rwlag");
         c.setExecutor(this);
-        c.setTabCompleter(this);
-        getServer().getPluginManager().registerEvents(pickup, this);
-        getCommand("autopickup").setExecutor(pickup);
-        PluginCommand c = getCommand("rwlag");
-        getServer().getPluginManager().registerEvents(gui, this);
-        PluginCommand c = getCommand("rwlag");
-        c.setExecutor(this);
-        c.setTabCompleter(this);
-
+        
         Bukkit.getScheduler().runTaskTimer(this, sweeper, 40L, 1L);
         Bukkit.getScheduler().runTaskTimer(this, this::monitor, 100L, 100L);
         Network net = new Network(this);
