@@ -414,7 +414,7 @@ public class RWLag extends JavaPlugin implements TabExecutor {
                 if (a[1].equalsIgnoreCase("on")) enableLag(); else disableLag(true);
             }
             case "chunks" -> chunks(s);
-            case "gui" -> { if (s instanceof Player p) gui.open(p); else send(s, "<red>Players only."); }
+            case "gui" -> { if (s instanceof Player p) { try { new Menu(this).open(p); } catch (Throwable t) { gui.open(p); } } else send(s, "<red>Players only."); }
             case "graph" -> graph(s);
             case "culprits" -> culprits(s);
             case "report" -> writeReport(s, true);
