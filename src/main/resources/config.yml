@@ -103,3 +103,11 @@ memory:
 sweeper:
   interval-ticks: 60         # pause between full sweeps
   max-ms-per-tick: 1.5       # CPU budget per tick while sweeping
+# Mined blocks go straight into the inventory. If it is full, items drop on the ground as normal.
+# Players can switch it for themselves with /autopickup
+auto-pickup:
+  enabled: true
+  sound: true
+  full-warning: true
+  # true = each player can turn it off for themselves with /autopickup. false = always on for everyone.
+  player-can-toggle: true
